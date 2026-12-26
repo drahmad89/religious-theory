@@ -82,20 +82,21 @@
   button:hover { background: #3f5226; }
   :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
 
-  /* الجواهر الأربع في مواضعها من الشجرة. وحدة القياس --u تساوي وحدة الرسم */
-  .gems { --H: 46rem; --u: calc(var(--H) / 900); --cx: 34%; --r: 1.9rem; position: relative; height: var(--H); max-width: 60rem !important; overflow: clip; margin-block: 4.5rem;
-    background: linear-gradient(transparent 68.89%, var(--soil) 68.89%); }
-  .gems > svg { position: absolute; top: 0; left: calc(var(--cx) - 300 * var(--u)); height: 100%; width: calc(600 * var(--u)); overflow: visible; }
-  .gems ul { list-style: none; padding: 0; }
-  .gems li { position: absolute; top: calc((620 + var(--y, 0)) * var(--u)); left: calc(var(--cx) + var(--x, 0) * var(--u) - var(--r)); right: 2.5rem; transform: translateY(-50%); }
-  .gems a { display: grid; grid-template-columns: auto 1fr calc(2 * var(--r)); align-items: center; column-gap: .9rem; color: var(--ink); text-decoration: none; }
-  .gems a::before { content: ''; grid-area: 1 / 2; border-top: 2px solid currentColor; opacity: .55; margin-left: -.9rem; }
-  .gems .t { grid-area: 1 / 1; max-width: 13.5rem; }
-  .gems a svg { grid-area: 1 / 3; width: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgb(20 15 8 / .5)); }
-  .gems b { display: block; font: 600 2.3rem/1.2 var(--display); }
-  .gems .t span { display: block; font-size: 1.12rem; line-height: 1.7; }
-  .gems .deep-label a { color: #ece3d0; }
-  .gems a:hover b { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+  /* درع الصدر: أربعة أحجار، يتوهّج منها ما يُلمس */
+  .sadr { max-width: 36rem !important; margin-block: 4.5rem; }
+  .plate { position: relative; aspect-ratio: 946 / 1232; container-type: inline-size; filter: drop-shadow(0 1.6rem 1.6rem rgb(25 20 12 / .35)); }
+  .plate img { display: block; width: 100%; height: 100%; }
+  .plate button { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--a, 1); transform: translate(-50%, -50%); padding: 0; background: none; border-radius: 50%; }
+  .plate button::before { content: ''; position: absolute; inset: -55%; border-radius: 50%; mix-blend-mode: screen; opacity: 0; transform: scale(.6); transition: opacity .35s, transform .6s cubic-bezier(.2,.8,.2,1);
+    background: radial-gradient(closest-side, #fff 0, var(--c) 22%, color-mix(in srgb, var(--c) 45%, transparent) 48%, transparent); }
+  .plate button:hover::before { opacity: .35; transform: none; }
+  .plate button[aria-pressed="true"]::before { opacity: .8; transform: none; }
+  .plate button span { position: absolute; top: var(--n); left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font: 600 7cqw/1 var(--display); color: #f0d9a4; text-shadow: 0 1px 3px #000, 0 0 10px rgb(0 0 0 / .7); }
+  .plate button.core span { font-size: 9cqw; }
+  .plate button[aria-pressed="true"] span { color: #fff; }
+  .sadr figcaption { min-height: 9.5rem; text-align: center; gap: .3rem; }
+  .sadr .say { font: 500 clamp(1.8rem, 3.8vw, 2.3rem)/1.5 var(--display); }
+  .sadr figcaption a { color: #3f5226; text-underline-offset: .4em; }
   h2 { scroll-margin-top: 2rem; }
 
   .tree { transform-origin: 0 0; }
@@ -108,10 +109,6 @@
   .range input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--sun); cursor: pointer; }
 
   @media (max-width: 760px) {
-    .gems { --H: 38rem; --cx: 29%; --r: 1.35rem; margin-inline: -1.5rem !important; }
-    .gems li { right: 1.25rem; }
-    .gems a { column-gap: .5rem; } .gems a::before { margin-left: -.5rem; }
-    .gems .t { max-width: 7.2rem; } .gems b { font-size: 1.9rem; } .gems .t span { font-size: .95rem; line-height: 1.6; }
     body { font-size: 1.18rem; }
     .hero svg { left: 0; width: 100%; height: auto; aspect-ratio: 660 / 700; top: calc(var(--h) * .57 - 60.45vw); }
     .hero h1 { bottom: auto; top: 4svh; right: 0; left: 0; text-align: center; padding: 0 1rem; font-size: clamp(2.6rem, 14vw, 5.2rem); }
@@ -119,7 +116,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .hero svg, .blown .deep { animation: none; }
-    .tall, .blown .tall { transition: none; }
+    .tall, .blown .tall, .plate button::before { transition: none; }
   }
   @media print { .hero { height: 60vh; } figcaption button, .range { display: none; } }
 </style>
@@ -194,14 +191,15 @@
 <h2 id="istiqama">في استقامة الشجرة</h2>
 <p>ولكن ما الصورة المثلى التي كان ينبغي لهذه الشجرة أن تبلغها؟</p>
 <p>لعلّ جوابًا مستلهمًا من بعض الرؤى العلوية والإسماعيلية للولاية سيكون أنّ صورتها المثلى هي الصورة التي انتهت إليها، ما دامت سليمة الأصل، محفوظة الوجهة، قد أحسنت الاستجابة لما لقيته في مسيرها.</p>
-<figure class="gems" id="gems">
-  <svg id="t-gems" viewBox="-300 -620 600 900" aria-hidden="true"></svg>
-  <ul>
-    <li data-at="bough"><a href="#awwabiyya"><b>الأوّابية</b><span>سرعة يقظته وعودته إليها</span></a></li>
-    <li data-at="fork"><a href="#fitra"><b>الفطرة</b><span>معرفة مودعة في أصل تكوينه</span></a></li>
-    <li data-at="trunk"><a href="#tasdid"><b>التسديد</b><span>من لا يُترك لانحرافه</span></a></li>
-    <li data-at="root" class="deep-label"><a href="#itisam"><b>الاعتصام</b><span>أصل لا سلطان لإبليس على جوهره</span></a></li>
-  </ul>
+<figure class="sadr" id="gems">
+  <div class="plate">
+    <img src="sadr.webp" width="946" height="1232" loading="lazy" alt="درع صدر من الفولاذ المطعّم بالذهب، نُقشت عليه زيتونة ورُصّعت فيه أربعة أحجار: الأوّابية والفطرة والتسديد، وتحتها الاعتصام">
+    <button type="button" aria-pressed="false" data-to="#awwabiyya" data-say="سرعة يقظته وعودته إليها" style="--x:73.55%;--y:33.93%;--w:13.72%;--a:1.000;--c:#ff5a24;--n:139.8%"><span>الأوّابية</span></button>
+    <button type="button" aria-pressed="false" data-to="#fitra" data-say="معرفة مودعة في أصل تكوينه" style="--x:50.00%;--y:32.37%;--w:12.56%;--a:0.800;--c:#cfeeff;--n:141.5%"><span>الفطرة</span></button>
+    <button type="button" aria-pressed="false" data-to="#tasdid" data-say="من لا يُترك لانحرافه" style="--x:26.45%;--y:33.93%;--w:13.72%;--a:1.000;--c:#19e3cb;--n:139.8%"><span>التسديد</span></button>
+    <button type="button" class="core" aria-pressed="true" data-to="#itisam" data-say="أصل لا سلطان لإبليس على جوهره" style="--x:50.00%;--y:57.59%;--w:22.09%;--a:0.844;--c:#3d74ff;--n:120.4%"><span>الاعتصام</span></button>
+  </div>
+  <figcaption aria-live="polite"><p class="say">أصل لا سلطان لإبليس على جوهره</p><a id="go" href="#itisam">اقرأ: الاعتصام</a></figcaption>
 </figure>
 
 <p>فليس ثمّة ضرورة لأن يكون لشكلها الكامل مثال هندسي سابق على وجودها. إنّما يتشكّل ذلك المثال من تفاعل البذرة مع الأرض والضوء والرياح وما يعترض نموّها. وفي هيئتها النهائية شيء من ذكاء الطبيعة والظروف، لا من ذكاء البذرة وحدها.</p>
@@ -253,7 +251,6 @@
           return [m[0] - Math.sin(m[2]) * q, m[1] + Math.cos(m[2]) * q]; })));
       }
       if (!k.root && depth >= k.max - 1) mid.forEach(m => { for (let i = 0; i < o.dense; i++) leaf(m[0], m[1], m[2] + (r() - .5) * 2.6); });
-      if (trunk && o.trace) o.trace(mid);
       if (depth >= k.max) return;
       const kids = depth === 0 ? k.first : 2 + (r() < .45), ew = w * (1 - k.taper);
       for (let i = 0; i < kids; i++) {
@@ -289,30 +286,11 @@
     crown: { len: 400, w: 44, wob: .3, pull: .16, fan: .5, shrink: .74, after: .3, first: 3, max: 4, lift: .5 },
     roots: { n: 5, len: 100, w: .4, spread: 1, max: 4 } });
 
-  // الجواهر: كل حجر مضلّع تتدرّج أوجهه بحسب اتجاه الضوء.
-  function gem(n, hue, sat, light) {
-    const p = (i, r) => { const a = (i + .5) / n * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
-    const poly = (q, l) => `<polygon points="${q.map(c => c.map(f).join()).join(' ')}" fill="hsl(${hue} ${sat}% ${l}%)" stroke="hsl(${hue} ${sat}% ${l}%)" stroke-width=".5"/>`;
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      const a = (i + 1) / n * 2 * Math.PI - Math.PI / 2, lit = Math.cos(a + 2.2), m = (p(i, 27).map((v, j) => (v + p(i + 1, 27)[j]) / 2));
-      s += poly([p(i, 48), p(i + 1, 48), m], light + lit * 17) + poly([p(i, 48), m, p(i, 27)], light + lit * 9 - 5) + poly([p(i + 1, 48), m, p(i + 1, 27)], light + lit * 9 + 6);
-    }
-    const table = [...Array(n).keys()].map(i => p(i, 27));
-    s += poly(table, light + 9) + poly(table.slice(n / 2 | 0).concat([[-4, 6]]), light + 18);
-    return `<svg viewBox="-50 -50 100 100" aria-hidden="true">${s}</svg>`;
-  }
-  let stem;
-  $('t-gems').innerHTML = '<circle class="sun" cx="0" cy="-560" r="36"/>' + tree({ seed: 14, leaf: 12, dense: 3, knot: .07, trace: m => stem = m,
-    crown: { len: 235, w: 50, wob: .2, pull: .14, fan: .6, shrink: .73, after: .42, first: 3, max: 4, lift: .4 },
-    roots: { n: 6, len: 82, w: .42, spread: 1, max: 4 } });
-  const place = { bough: [70, -400], fork: stem.at(-3), trunk: stem[stem.length * .36 | 0], root: [0, 92] };
-  const cut = { bough: [8, 12, 66, 42], fork: [6, 190, 22, 76], trunk: [10, 178, 62, 36], root: [8, 222, 58, 50] };
-  document.querySelectorAll('.gems li').forEach(li => {
-    const [x, y] = place[li.dataset.at], a = li.firstElementChild;
-    li.style.setProperty('--x', f(x)); li.style.setProperty('--y', f(y));
-    a.innerHTML = `<div class="t">${a.innerHTML}</div>` + gem(...cut[li.dataset.at]);
-  });
+  const stones = document.querySelectorAll('.plate button'), say = document.querySelector('.say'), go = $('go');
+  stones.forEach(b => b.addEventListener('click', () => {
+    stones.forEach(o => o.setAttribute('aria-pressed', o === b));
+    say.textContent = b.dataset.say; go.href = b.dataset.to; go.textContent = 'اقرأ: ' + b.textContent.trim();
+  }));
 
   const wind = $('wind'), blow = $('blow');
   blow.addEventListener('click', () => {
