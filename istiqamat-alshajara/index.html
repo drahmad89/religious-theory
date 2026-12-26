@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#dfe5dc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dfe5dc'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e0a316'/%3E%3C/svg%3E">
 <style>
-  @font-face { font-family: 'Aref Ruqaa'; font-weight: 400; font-display: swap;
-    src: url('https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@6.0.0/files/aref-ruqaa-arabic-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Markazi Text'; font-weight: 400 700; font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/markazi-text@6.0.0/files/markazi-text-arabic-wght-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Noto Naskh Arabic'; font-weight: 400 700; font-display: swap;
     src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-naskh-arabic@6.0.0/files/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Amiri'; font-weight: 400; font-display: swap;
@@ -29,7 +29,7 @@
     --leaf-2: #7f9268;
     --leaf-3: #a9b79c;
     --sun: #e0a316;
-    --hand: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+    --display: 'Markazi Text', 'Noto Naskh Arabic', serif;
     --text: 'Noto Naskh Arabic', 'Amiri', serif;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -47,9 +47,9 @@
   .hero { --h: max(100svh, 34rem); --line: 57%; position: relative; height: var(--h); overflow: hidden;
     background: linear-gradient(var(--sky) var(--line), var(--soil) var(--line)); }
   .hero svg { position: absolute; top: 0; left: 4vw; height: 100%; width: 54vw; overflow: visible; }
-  .hero h1, .hero .sub { position: absolute; right: clamp(1.5rem, 7vw, 8rem); font-family: var(--hand); font-weight: 400; }
-  .hero h1 { bottom: calc(100% - var(--line)); font-size: clamp(3.2rem, 7.6vw, 7.5rem); line-height: 1.35; padding-bottom: .12em; }
-  .hero .sub { top: var(--line); color: var(--root); font-size: clamp(1.5rem, 2.7vw, 2.7rem); line-height: 1.6; padding-top: .5em; }
+  .hero h1, .hero .sub { position: absolute; right: clamp(1.5rem, 7vw, 8rem); font-family: var(--display); font-weight: 600; }
+  .hero h1 { bottom: calc(100% - var(--line)); font-size: clamp(3.8rem, 8.4vw, 8.6rem); line-height: 1.25; padding-bottom: .12em; }
+  .hero .sub { top: var(--line); color: var(--root); font-size: clamp(1.8rem, 3.2vw, 3.2rem); line-height: 1.6; padding-top: .5em; }
   .hero svg { animation: grow 2.4s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes grow { from { clip-path: inset(57% -10% 43% -10%); } to { clip-path: inset(0 -10% 0 -10%); } }
 
@@ -57,14 +57,14 @@
   :is(article, .ground) > * { max-width: 35rem; margin-inline: auto; }
   :is(article, .ground) > :is(.lift, .last, hr) { margin-inline: max(0px, 50% - 17.5rem) 0; }
   :is(article, .ground) > p + p { margin-top: 1.5rem; }
-  :is(article, .ground) > .lift { font-family: var(--hand); font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.85; max-width: 42rem; margin-block: 3.5rem !important; }
+  :is(article, .ground) > .lift { font-family: var(--display); font-weight: 500; font-size: clamp(1.8rem, 3.8vw, 2.45rem); line-height: 1.6; max-width: 42rem; margin-block: 3.5rem !important; }
   :is(article, .ground) > hr { border: 0; width: 1rem; height: 1rem; border-radius: 50%; background: var(--sun); margin-block: 5rem; }
   .ayah { font-family: 'Amiri', serif; font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1.9; text-align: center; margin-block: 2.5rem; color: #3f5226; max-width: none; }
-  :is(article, .ground) > .last { font-family: var(--hand); font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.8; max-width: 50rem; margin-top: 3rem; }
+  :is(article, .ground) > .last { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.5; max-width: 50rem; margin-top: 3rem; }
 
   .ayah.long { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 2.1; max-width: 46rem; }
   span.ayah { display: block; }
-  :is(article, .ground) > h2 { font: 400 clamp(2.4rem, 6vw, 3.8rem)/1.5 var(--hand); margin-top: clamp(5rem, 11vw, 8rem); margin-bottom: 1.5rem; }
+  :is(article, .ground) > h2 { font: 600 clamp(2.8rem, 6.6vw, 4.3rem)/1.4 var(--display); margin-top: clamp(5rem, 11vw, 8rem); margin-bottom: 1.5rem; }
   /* الاعتصام: أصل الشجرة، فالقسم كلّه تحت الأرض */
   article > .ground { max-width: none; margin: clamp(4rem, 9vw, 7rem) -1.5rem 0; padding: clamp(4rem, 9vw, 7rem) 1.5rem; background: var(--soil); color: #ece3d0; }
   .ground > h2 { margin-top: 0 !important; color: var(--root); }
@@ -78,9 +78,25 @@
   figcaption p { max-width: 35rem; }
   #wind svg { width: 100%; max-height: 82svh; overflow: visible; }
   #zoom svg { width: 100%; aspect-ratio: 16 / 10; }
-  button { font: 400 1.35rem/1.5 var(--hand); color: var(--sky); background: var(--ink); border: 0; padding: .45rem 1.8rem .6rem; cursor: pointer; }
+  button { font: 600 1.6rem/1.4 var(--display); color: var(--sky); background: var(--ink); border: 0; padding: .45rem 1.8rem .6rem; cursor: pointer; }
   button:hover { background: #3f5226; }
   :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+
+  /* الجواهر الأربع في مواضعها من الشجرة. وحدة القياس --u تساوي وحدة الرسم */
+  .gems { --H: 46rem; --u: calc(var(--H) / 900); --cx: 34%; --r: 1.9rem; position: relative; height: var(--H); max-width: 60rem !important; overflow: clip; margin-block: 4.5rem;
+    background: linear-gradient(transparent 68.89%, var(--soil) 68.89%); }
+  .gems > svg { position: absolute; top: 0; left: calc(var(--cx) - 300 * var(--u)); height: 100%; width: calc(600 * var(--u)); overflow: visible; }
+  .gems ul { list-style: none; padding: 0; }
+  .gems li { position: absolute; top: calc((620 + var(--y, 0)) * var(--u)); left: calc(var(--cx) + var(--x, 0) * var(--u) - var(--r)); right: 2.5rem; transform: translateY(-50%); }
+  .gems a { display: grid; grid-template-columns: auto 1fr calc(2 * var(--r)); align-items: center; column-gap: .9rem; color: var(--ink); text-decoration: none; }
+  .gems a::before { content: ''; grid-area: 1 / 2; border-top: 2px solid currentColor; opacity: .55; margin-left: -.9rem; }
+  .gems .t { grid-area: 1 / 1; max-width: 13.5rem; }
+  .gems a svg { grid-area: 1 / 3; width: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgb(20 15 8 / .5)); }
+  .gems b { display: block; font: 600 2.3rem/1.2 var(--display); }
+  .gems .t span { display: block; font-size: 1.12rem; line-height: 1.7; }
+  .gems .deep-label a { color: #ece3d0; }
+  .gems a:hover b { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+  h2 { scroll-margin-top: 2rem; }
 
   .tree { transform-origin: 0 0; }
   .blown .deep { animation: sway 2.6s ease-in-out; }
@@ -92,9 +108,13 @@
   .range input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--sun); cursor: pointer; }
 
   @media (max-width: 760px) {
+    .gems { --H: 38rem; --cx: 29%; --r: 1.35rem; margin-inline: -1.5rem !important; }
+    .gems li { right: 1.25rem; }
+    .gems a { column-gap: .5rem; } .gems a::before { margin-left: -.5rem; }
+    .gems .t { max-width: 7.2rem; } .gems b { font-size: 1.9rem; } .gems .t span { font-size: .95rem; line-height: 1.6; }
     body { font-size: 1.18rem; }
     .hero svg { left: 0; width: 100%; height: auto; aspect-ratio: 660 / 700; top: calc(var(--h) * .57 - 60.45vw); }
-    .hero h1 { bottom: auto; top: 4svh; right: 0; left: 0; text-align: center; padding: 0 1rem; font-size: clamp(2.6rem, 13vw, 4.4rem); }
+    .hero h1 { bottom: auto; top: 4svh; right: 0; left: 0; text-align: center; padding: 0 1rem; font-size: clamp(2.6rem, 14vw, 5.2rem); }
     .hero .sub { top: auto; bottom: 3svh; right: 0; left: 0; text-align: center; padding: 0 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -135,17 +155,20 @@
 <p>وهذا يدعوني إلى النظر في مفهوم الإنسان الكامل، ولا سيّما في المدرسة الشيعية الاثني عشرية.</p>
 <p>فتصوّرنا للإنسان الكامل لا ينفكّ عن تصوّرنا للإله. وأحسب أنّ غلبة البعد الجلالي في مخيالنا الديني، إلى جانب اجتماع العصمة الشاملة والمركزية الفقهية في الفكر الاثني عشري، قد أفضت إلى صورة شديدة الهندسية للكمال؛ صورة لا يكاد يُتصوّر معها أن ينسى المعصوم أو يسهو أو يخطئ في تقدير أمر من أمور الدنيا.</p>
 <p>ولعلّ هذه الصورة، في صرامتها لا في مضمونها الأخلاقي، أقرب إلى هيئة برج سارومان منها إلى غصن غاندالف.</p>
-<h2>الأوّابية</h2>
+<h2 id="awwabiyya">الأوّابية</h2>
 <p>كيف يقال إنّ العصمة شرط الكمال، وقد امتدح الله نبيّه داود بقوله: <span class="ayah">﴿وَاذْكُرْ عَبْدَنَا دَاوُودَ ذَا الْأَيْدِ إِنَّهُ أَوَّابٌ﴾؟</span></p>
 <p>إنّ في الأوب معنى الرجوع، وفي الرجوع معنى الابتعاد. ولعلّ موضع المدح ليس في انتفاء الابتعاد، بل في أنّ شيئًا ممّا يلقاه الإنسان بعيدًا عن الله لا يستبقيه بعيدًا عنه.</p>
 <p>ولعلّ أخطر الذنوب ما يستحيل معه احتقار المرء لذاته مانعًا له من العودة؛ الذنب الذي يغلب قدرته على مسامحة نفسه بعد مواجهتها بحقيقة ما اقترفت.</p>
 <p>فليس الكمال، في نظري، في امتناع إزاحة الإنسان عن الجادّة، بل في سرعة يقظته وعودته إليها. وكلّما قلّت مقاومته للحقيقة، وضاقت المسافة بين الزلل والأوبة، قلّ ما يمكن أن يقطعه بعيدًا عنها.</p>
 <p>ولا تناقض، بهذا المعنى، بين أن يكون الإنسان ليّنًا وأن يكون مستقيمًا.</p>
-<h2>التسديد</h2>
 <p>لا ينفي ما تقدّم ضرورة افتراض قدر من العصمة في حامل الرسالة، يحفظ بنيانها وروحها ممّا قد يقوّضهما.</p>
+<h2 id="fitra">الفطرة</h2>
 <p>ولنعد إلى الشجرة.</p>
-<p>يمكن لجذع الزيتونة أن يميل، ولأغصانها أن تتعرّج، ولكن ليس بما يفقدها توازنها أو يعطّل وجهة نموّها. والنبات، على ما فيه من ليونة في تدبير تفاصيل نموّه، ليس عشوائيًا في نموّه الكلّي. ففي تكوينه ما يدلّه على وجهته، وإن لم يرسم له تفاصيل الطريق إليها.</p>
-<p>هنا يستقيم في نظري مفهوم التسديد، ولعلّ في قوله تعالى ما يفتح بابًا لهذه القراءة:</p>
+<p>يمكن لجذع الزيتونة أن يميل، ولأغصانها أن تتعرّج، ولكنّ النبات، على ما فيه من ليونة في تدبير تفاصيل نموّه، ليس عشوائيًا في نموّه الكلّي. ففي تكوينه ما يدلّه على وجهته، دون أن يرسم له تفاصيل الطريق إليها.</p>
+<p>ولعلّ نظير ذلك في الإنسان هو الفطرة؛ معرفة مودعة في أصل تكوينه، سابقة على كثير ممّا يحصّله بعقله وحواسّه. وليس تفاوت الناس في الاهتداء بها ناشئًا بالضرورة عن تفاوت في أصلها، بل عن تفاوت في صلتهم بها، وفي مقدار ما يحول بينهم وبينها ممّا يكتسبونه في مسيرهم.</p>
+<p class="lift">ولعلّ كمال البعد الفطري من العصمة يكمن في متانة هذه الصلة وصفائها؛ إذ ليس سواءً من أُودعت فيه البوصلة ومن بقي على اتّصال بها.</p>
+<h2 id="tasdid">التسديد</h2>
+<p>على أنّ معرفة الوجهة لا تستلزم سلامة المسير إليها، وهنا يستقيم في نظري مفهوم التسديد، ولعلّ في قوله تعالى ما يفتح بابًا لهذه القراءة:</p>
 <blockquote class="ayah long">﴿وَمَا أَرْسَلْنَا مِنْ قَبْلِكَ مِنْ رَسُولٍ وَلَا نَبِيٍّ إِلَّا إِذَا تَمَنَّىٰ أَلْقَى الشَّيْطَانُ فِي أُمْنِيَّتِهِ فَيَنْسَخُ اللَّهُ مَا يُلْقِي الشَّيْطَانُ ثُمَّ يُحْكِمُ اللَّهُ آيَاتِهِ وَاللَّهُ عَلِيمٌ حَكِيمٌ﴾.</blockquote>
 <p>فالمسدَّد ليس بالضرورة من لا ينحرف في شيء من مسيره، بل من لا يُترك لانحرافه.</p>
 <figure class="wide" id="zoom">
@@ -161,16 +184,26 @@
 </figure>
 
 <section class="ground">
-<h2>الاعتصام</h2>
+<h2 id="itisam">الاعتصام</h2>
 <p>على أنّ سلامة الشجرة لا تُردّ إلى ما يهدي نموّها فحسب، بل إلى ما أودع في بذرتها أيضًا. وهنا يحضر مفهوم الطينة الطيّبة في التراث الشيعي.</p>
 <p>ولعلّ في ربط القلب، لا بمعنى المشاعر والانفعالات، بهذه الطينة النقيّة بابًا آخر لفهم العصمة بمعنى الاعتصام؛ أي الاعتصام بأصل لا سلطان لإبليس على جوهره.</p>
 <p>قد يخدع إبليس الحواسّ، وقد يلبّس على العاقلة في إدراكاتها واستدلالاتها، لكنّ سلامة الإنسان تكمن في نقاء قلبه وفي ولايته؛ أي في تقديم شهادته حين تتعارض مع ما انتهى إليه العقل من تشخيص. ولعلّ في ذلك شيئًا من سرّ الأمر بسجود الملائكة لآدم.</p>
 <p>فقد ينال إبليس من نفس الصالح حينًا، دون أن ينال من الأصل الذي منه يستمدّ الصالح صلاحه وإليه يؤوب.</p>
 <p class="lift">والعصمة الواقعية، بهذا المعنى، ليست استحالة دخول السمّ إلى الجسد، بل قدرته على التخلّص منه، وربّما الخروج من التجربة بمناعة لم تكن له قبلها.</p>
 </section>
-<h2>في استقامة الشجرة</h2>
+<h2 id="istiqama">في استقامة الشجرة</h2>
 <p>ولكن ما الصورة المثلى التي كان ينبغي لهذه الشجرة أن تبلغها؟</p>
 <p>لعلّ جوابًا مستلهمًا من بعض الرؤى العلوية والإسماعيلية للولاية سيكون أنّ صورتها المثلى هي الصورة التي انتهت إليها، ما دامت سليمة الأصل، محفوظة الوجهة، قد أحسنت الاستجابة لما لقيته في مسيرها.</p>
+<figure class="gems" id="gems">
+  <svg id="t-gems" viewBox="-300 -620 600 900" aria-hidden="true"></svg>
+  <ul>
+    <li data-at="bough"><a href="#awwabiyya"><b>الأوّابية</b><span>سرعة يقظته وعودته إليها</span></a></li>
+    <li data-at="fork"><a href="#fitra"><b>الفطرة</b><span>معرفة مودعة في أصل تكوينه</span></a></li>
+    <li data-at="trunk"><a href="#tasdid"><b>التسديد</b><span>من لا يُترك لانحرافه</span></a></li>
+    <li data-at="root" class="deep-label"><a href="#itisam"><b>الاعتصام</b><span>أصل لا سلطان لإبليس على جوهره</span></a></li>
+  </ul>
+</figure>
+
 <p>فليس ثمّة ضرورة لأن يكون لشكلها الكامل مثال هندسي سابق على وجودها. إنّما يتشكّل ذلك المثال من تفاعل البذرة مع الأرض والضوء والرياح وما يعترض نموّها. وفي هيئتها النهائية شيء من ذكاء الطبيعة والظروف، لا من ذكاء البذرة وحدها.</p>
 <p>وهنا نعود إلى غاندالف وسارومان.</p>
 <p>يرسم سارومان في عقله صورةً للعالم كما ينبغي أن يكون، ثم ينزل بها إلى الأرض ليُخضعها لها. أمّا غاندالف فينزل إلى الأرض وفي قلبه وجهة، ويترك للوجود نصيبه من رسم الطريق.</p>
@@ -220,6 +253,7 @@
           return [m[0] - Math.sin(m[2]) * q, m[1] + Math.cos(m[2]) * q]; })));
       }
       if (!k.root && depth >= k.max - 1) mid.forEach(m => { for (let i = 0; i < o.dense; i++) leaf(m[0], m[1], m[2] + (r() - .5) * 2.6); });
+      if (trunk && o.trace) o.trace(mid);
       if (depth >= k.max) return;
       const kids = depth === 0 ? k.first : 2 + (r() < .45), ew = w * (1 - k.taper);
       for (let i = 0; i < kids; i++) {
@@ -254,6 +288,31 @@
   $('t-zoom').innerHTML = tree({ seed: 21, leaf: 13, dense: 3, knot: .1,
     crown: { len: 400, w: 44, wob: .3, pull: .16, fan: .5, shrink: .74, after: .3, first: 3, max: 4, lift: .5 },
     roots: { n: 5, len: 100, w: .4, spread: 1, max: 4 } });
+
+  // الجواهر: كل حجر مضلّع تتدرّج أوجهه بحسب اتجاه الضوء.
+  function gem(n, hue, sat, light) {
+    const p = (i, r) => { const a = (i + .5) / n * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
+    const poly = (q, l) => `<polygon points="${q.map(c => c.map(f).join()).join(' ')}" fill="hsl(${hue} ${sat}% ${l}%)" stroke="hsl(${hue} ${sat}% ${l}%)" stroke-width=".5"/>`;
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const a = (i + 1) / n * 2 * Math.PI - Math.PI / 2, lit = Math.cos(a + 2.2), m = (p(i, 27).map((v, j) => (v + p(i + 1, 27)[j]) / 2));
+      s += poly([p(i, 48), p(i + 1, 48), m], light + lit * 17) + poly([p(i, 48), m, p(i, 27)], light + lit * 9 - 5) + poly([p(i + 1, 48), m, p(i + 1, 27)], light + lit * 9 + 6);
+    }
+    const table = [...Array(n).keys()].map(i => p(i, 27));
+    s += poly(table, light + 9) + poly(table.slice(n / 2 | 0).concat([[-4, 6]]), light + 18);
+    return `<svg viewBox="-50 -50 100 100" aria-hidden="true">${s}</svg>`;
+  }
+  let stem;
+  $('t-gems').innerHTML = '<circle class="sun" cx="0" cy="-560" r="36"/>' + tree({ seed: 14, leaf: 12, dense: 3, knot: .07, trace: m => stem = m,
+    crown: { len: 235, w: 50, wob: .2, pull: .14, fan: .6, shrink: .73, after: .42, first: 3, max: 4, lift: .4 },
+    roots: { n: 6, len: 82, w: .42, spread: 1, max: 4 } });
+  const place = { bough: [70, -400], fork: stem.at(-3), trunk: stem[stem.length * .36 | 0], root: [0, 92] };
+  const cut = { bough: [8, 12, 66, 42], fork: [6, 190, 22, 76], trunk: [10, 178, 62, 36], root: [8, 222, 58, 50] };
+  document.querySelectorAll('.gems li').forEach(li => {
+    const [x, y] = place[li.dataset.at], a = li.firstElementChild;
+    li.style.setProperty('--x', f(x)); li.style.setProperty('--y', f(y));
+    a.innerHTML = `<div class="t">${a.innerHTML}</div>` + gem(...cut[li.dataset.at]);
+  });
 
   const wind = $('wind'), blow = $('blow');
   blow.addEventListener('click', () => {
