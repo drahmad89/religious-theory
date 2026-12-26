@@ -142,7 +142,7 @@
     <g transform="translate(240 0)"><g class="tree deep" id="t-deep"></g></g>
     <g transform="translate(-60 0)"><g class="tree tall" id="t-tall"></g></g>
   </svg>
-  <figcaption><button type="button" id="blow" aria-pressed="false">أطلِق الريح</button></figcaption>
+  <figcaption><button type="button" id="blow" aria-pressed="false">أطلِق الرياح</button></figcaption>
 </figure>
 
 <p class="lift">ليس الخلل في كثرة المعرفة، بل في تفاوت نموّها مع نموّ القلب؛ إذ يستحيل العقل، حين يستبدّ بصاحبه، أداةً لتبرير ما كان يستنكره بفطرته. ويغدو الدوس على الحشيش والكائنات الصغيرة وإفساد الطبيعة مقتضياتٍ عقلانية لمشروع عظيم.</p>
@@ -320,7 +320,7 @@
   blow.addEventListener('click', () => {
     const on = wind.classList.toggle('blown');
     blow.setAttribute('aria-pressed', on);
-    blow.textContent = on ? 'أقِم الشجرة' : 'أطلِق الريح';
+    blow.textContent = on ? 'أقِم الشجرة' : 'أطلِق الرياح';
   });
 
   const dist = $('dist'), view = $('z-svg');
